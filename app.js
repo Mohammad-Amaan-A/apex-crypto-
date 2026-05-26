@@ -1,18 +1,17 @@
 /**
- * ApexCrypto - Premium Real-Time Analytics & Portfolio Hub
- * Core Engine & Interactive Database Dispatcher
+ * ApexCrypto Real-Time Analytics & Portfolio 
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // -------------------------------------------------------------------------
-    // 1. APPLICATION CONSTANTS & PERSISTENCE STATE
-    // -------------------------------------------------------------------------
+
+    // CONSTANTS & PERSISTENCE STATE 
+
     const STATE = {
-        coins: [],              // Top 100 Cryptocurrencies
+        coins: [],              // Top 10 Cryptocurrency
         coinMap: {},            // O(1) Quick Lookup Map
         watchlist: new Set(),   // User Saved Favorites
         activePanel: 'panel-dashboard', // Active Tab Section
-        activeChartCoinId: 'bitcoin',   // Deep dive chart asset
+        activeChartCoinId: 'bitcoin',  // Deep dive chart asset
         chartInterval: 'h1',    // Chart history interval
         chartDays: 30,          // Chart history duration
         sorting: { key: 'rank', direction: 'asc' }, // Sorting preferences
@@ -44,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         compareCoinId1: 'bitcoin',
         compareCoinId2: 'ethereum',
 
-        // Learn & Earn Quiz state machine
+        // Learn & Earn Quiz state 
         quiz: {
             activeQuestionIdx: 0,
             score: 0,
@@ -144,12 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadSavedState();
 
-    // -------------------------------------------------------------------------
-    // 2. CORE REST API CLIENT (COINCAP INTERFACES)
-    // -------------------------------------------------------------------------
+
+    //  CORE REST API CLIENT (COINCAP INTERFACES)
+
     const BASE_REST_URL = 'https://api.coincap.io/v2';
 
-    // Fallback Mock Data in case CoinCap API is offline or rate-limited
+    // Data in case CoinCap API is offline or rate-limited
     const MOCK_COINS = [
         { id: 'bitcoin', rank: '1', symbol: 'BTC', name: 'Bitcoin', priceUsd: '68500.50', changePercent24Hr: '2.45', marketCapUsd: '1340000000000', volumeUsd24Hr: '28500000000', supply: '19700000', vwap24Hr: '67800' },
         { id: 'ethereum', rank: '2', symbol: 'ETH', name: 'Ethereum', priceUsd: '3850.25', changePercent24Hr: '1.85', marketCapUsd: '462000000000', volumeUsd24Hr: '14200000000', supply: '122000000', vwap24Hr: '3790' },
@@ -165,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function fetchGlobalStats() {
         try {
-            // CoinCap doesn't provide a direct global endpoint easily, but we can compute approximate stats from top assets!
+            // CoinCap doesn't provide a direct global endpoint easy but we can compute approximate stats from top assets
             const totalCap = STATE.coins.reduce((acc, c) => acc + parseFloat(c.marketCapUsd || 0), 0);
             const totalVol = STATE.coins.reduce((acc, c) => acc + parseFloat(c.volumeUsd24Hr || 0), 0);
 
@@ -179,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('stat-global-vol').textContent = `$${formatNumberAbbr(totalVol || 9.5e10)}`;
             document.getElementById('stat-global-dom').textContent = `${btcDom}%`;
 
-            // Randomly fluctuate Gwei for premium realism
+            // Randomly fluctuate Gwei for realism
             const randomGas = Math.floor(Math.random() * 15) + 20;
             document.getElementById('stat-eth-gas').textContent = `${randomGas} Gwei`;
         } catch (e) {
@@ -236,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const selectEl = document.getElementById(selId);
             if (!selectEl) return;
 
-            // Retain original options if any (fiat options on receiver selector)
+            // Retain original options
             const defaultOpts = Array.from(selectEl.options).map(o => ({ value: o.value, text: o.textContent }));
             selectEl.innerHTML = '';
 
@@ -296,14 +295,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // -------------------------------------------------------------------------
+
     // 3. LOW-LATENCY REAL-TIME WEBSOCKET (COINCAP INTERFACE)
-    // -------------------------------------------------------------------------
+
     let ws = null;
     function initWebSocket() {
         try {
-            // CoinCap supports streaming prices for all assets or selected list
-            // We connect to ALL to stream updates dynamically
+            // connect to all stream updates dynamically
             ws = new WebSocket('wss://ws.coincap.io/prices?assets=ALL');
 
             ws.onopen = () => {
@@ -409,9 +407,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // 4. DATA RENDERING & WEB LAYOUT
-    // -------------------------------------------------------------------------
+
+    // DATA RENDERING & WEB LAYOUT
+
 
     // Format utility helpers
     function formatCurrency(val) {
@@ -857,9 +855,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // -------------------------------------------------------------------------
+
     // 5. DEEP DIVE HISTORICAL CHARTING & COMPARISONS
-    // -------------------------------------------------------------------------
+
 
     // Switch charting timeframe
     document.querySelectorAll('#chart-timeframe-controls .btn-timeframe').forEach(btn => {
@@ -1151,9 +1149,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // -------------------------------------------------------------------------
+
     // 6. MULTI-CURRENCY CONVERTER CALCULATIONS
-    // -------------------------------------------------------------------------
+
     const fromAmountEl = document.getElementById('convert-from-amount');
     const toAmountEl = document.getElementById('convert-to-amount');
     const fromCoinSelect = document.getElementById('convert-from-coin');
@@ -1257,9 +1255,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // -------------------------------------------------------------------------
+
     // 7. PORTFOLIO TRADING SIMULATOR & LEDGERS
-    // -------------------------------------------------------------------------
+
     const holdingsBody = document.getElementById('portfolio-holdings-body');
     const ledgerBody = document.getElementById('portfolio-ledger-body');
     const totalValEl = document.getElementById('portfolio-total-val');
