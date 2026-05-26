@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexCrypto | Premium Real-Time Analytics & Portfolio Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <!-- Brand SVG Gradients Definition -->
+    <svg style="width:0; height:0; position:absolute;" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="accent-grad-logo" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-1)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="brand">
+            <!-- Custom ApexCrypto Logo SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 22h20L12 2zm0 3.99L18.47 19H5.53L12 5.99zM11 9v4h2V9h-2zm0 6v2h2v-2h-2z" />
+            </svg>
+            <h1>ApexCrypto</h1>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a class="nav-item active" href="#/dashboard" data-target="panel-dashboard">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    <span>Market Hub</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" href="#/charting" data-target="panel-charting">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3v18h18M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                    </svg>
+                    <span>Chart & Compare</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" href="#/converter" data-target="panel-converter">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3h5v5M8 21H3v-5M21 3L13 11M3 21l8-8M17 14l3 3-3 3M7 10l-3-3 3-3"/>
+                    </svg>
+                    <span>Converter</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" href="#/portfolio" data-target="panel-portfolio">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+                        <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+                    </svg>
+                    <span>Portfolio Sim</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" href="#/alerts" data-target="panel-alerts">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>
+                    </svg>
+                    <span>Price Alerts</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" href="#/learn" data-target="panel-learn">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/>
+                    </svg>
+                    <span>Learn & Earn</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <h4 class="theme-picker-title">Select Theme</h4>
+            <div class="theme-options">
+                <div class="theme-dot dot-cyberpunk active" data-theme="cyberpunk" title="Cyberpunk Cyan"></div>
+                <div class="theme-dot dot-emerald" data-theme="emerald" title="Emerald Mint"></div>
+                <div class="theme-dot dot-matrix" data-theme="matrix" title="Matrix Terminal"></div>
+                <div class="theme-dot dot-sunset" data-theme="sunset" title="Sunset Tangerine"></div>
+                <div class="theme-dot dot-gold" data-theme="gold" title="Imperial Gold"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Frame -->
+    <main>
+        <!-- Header -->
+        <header>
+            <div class="page-title">
+                <h2 id="current-panel-title">Market Dashboard</h2>
+                <p id="current-panel-subtitle">Real-time cryptocurrency statistics and trends</p>
+            </div>
+            <div class="header-actions">
+                <div class="search-container">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="global-search" class="search-input" placeholder="Search currencies (e.g. BTC)...">
+                </div>
+            </div>
+        </header>
+
+        <!-- Global Stats & News Banner -->
+        <div class="stats-banner">
+            <div class="stat-inline">
+                <span>Global Market Cap:</span>
+                <span id="stat-global-cap">Loading...</span>
+            </div>
+            <div class="stat-inline">
+                <span>24h Global Volume:</span>
+                <span id="stat-global-vol">Loading...</span>
+            </div>
+            <div class="stat-inline">
+                <span>BTC Dominance:</span>
+                <span id="stat-global-dom">Loading...</span>
+            </div>
+            <div class="stat-inline">
+                <span>Gas (ETH):</span>
+                <span id="stat-eth-gas" class="val-up">34 Gwei</span>
+            </div>
+            <div class="news-marquee-container">
+                <div class="news-label">Breaking</div>
+                <div class="news-marquee">
+                    <div class="news-track" id="news-track-content">
+                        🚀 ApexCrypto real-time terminals successfully deployed! • BTC trading consolidates above psychological resistance • Ethereum devs outline timeline for upcoming hard fork network upgrades • Solana transactions hit record speeds in decentralized exchange benchmarks • Regulatory updates trigger high volatility across major crypto assets.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. MARKET DASHBOARD FRAME -->
+        <div id="panel-dashboard" class="panel-section">
+            <!-- Top Featured Cards -->
+            <div class="grid-cols-3 mb-4">
+                <div class="featured-card" data-coin-id="bitcoin">
+                    <div class="feat-header">
+                        <div class="coin-info-left">
+                            <div class="coin-circle" style="background:#f7931a; color:#fff">₿</div>
+                            <div>
+                                <div class="coin-name-txt">Bitcoin</div>
+                                <span class="coin-symbol-badge">BTC</span>
+                            </div>
+                        </div>
+                        <div id="feat-change-bitcoin" class="val-up">+0.00%</div>
+                    </div>
+                    <div class="feat-price" id="feat-price-bitcoin">$0.00</div>
+                    <div class="feat-spark">
+                        <canvas id="sparkline-bitcoin"></canvas>
+                    </div>
+                </div>
+
+                <div class="featured-card" data-coin-id="ethereum">
+                    <div class="feat-header">
+                        <div class="coin-info-left">
+                            <div class="coin-circle" style="background:#627eea; color:#fff">Ξ</div>
+                            <div>
+                                <div class="coin-name-txt">Ethereum</div>
+                                <span class="coin-symbol-badge">ETH</span>
+                            </div>
+                        </div>
+                        <div id="feat-change-ethereum" class="val-up">+0.00%</div>
+                    </div>
+                    <div class="feat-price" id="feat-price-ethereum">$0.00</div>
+                    <div class="feat-spark">
+                        <canvas id="sparkline-ethereum"></canvas>
+                    </div>
+                </div>
+
+                <div class="featured-card" data-coin-id="solana">
+                    <div class="feat-header">
+                        <div class="coin-info-left">
+                            <div class="coin-circle" style="background:#14f195; color:#000">S</div>
+                            <div>
+                                <div class="coin-name-txt">Solana</div>
+                                <span class="coin-symbol-badge">SOL</span>
+                            </div>
+                        </div>
+                        <div id="feat-change-solana" class="val-up">+0.00%</div>
+                    </div>
+                    <div class="feat-price" id="feat-price-solana">$0.00</div>
+                    <div class="feat-spark">
+                        <canvas id="sparkline-solana"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Dashboard Layout -->
+            <div class="dashboard-grid">
+                <!-- Market Asset Table -->
+                <div class="glass-panel">
+                    <div class="card-title-row">
+                        <h3>
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                            Cryptocurrency Assets
+                        </h3>
+                        <div class="toggle-tabs" id="market-filter-tabs">
+                            <button class="toggle-tab active" data-filter="all">All Coins</button>
+                            <button class="toggle-tab" data-filter="watchlist">Watchlist</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="crypto-table" id="market-table">
+                            <thead>
+                                <tr>
+                                    <th class="rank-cell sortable" data-sort="rank">#</th>
+                                    <th class="sortable" data-sort="name">Asset</th>
+                                    <th class="sortable" data-sort="priceUsd">Price</th>
+                                    <th class="sortable" data-sort="changePercent24Hr">24h Change</th>
+                                    <th class="sortable" data-sort="marketCapUsd">Market Cap</th>
+                                    <th class="sortable" data-sort="volumeUsd24Hr">24h Volume</th>
+                                    <th class="action-cell">Watch</th>
+                                </tr>
+                            </thead>
+                            <tbody id="market-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading assets from secure WebSocket nodes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Sentiment + Trending -->
+                <div style="display:flex; flex-direction:column; gap:30px;">
+                    <!-- Fear & Greed Index Widget -->
+                    <div class="glass-panel">
+                        <div class="card-title-row">
+                            <h3>
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4M12 8h.01"/>
+                                </svg>
+                                Market Sentiment
+                            </h3>
+                        </div>
+                        <div class="fear-greed-container">
+                            <svg class="gauge-svg" viewBox="0 0 180 100">
+                                <!-- Half-circle background tracks -->
+                                <path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M20 90 A70 70 0 0 1 66 38" fill="none" stroke="#ef4444" stroke-width="16" />
+                                <path d="M66 38 A70 70 0 0 1 114 38" fill="none" stroke="#f1c40f" stroke-width="16" />
+                                <path d="M114 38 A70 70 0 0 1 160 90" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round"/>
+                                <!-- Needle -->
+                                <g class="gauge-needle" id="gauge-needle" transform="rotate(45, 90, 90)">
+                                    <polygon points="88,90 92,90 90,15" />
+                                    <circle cx="90" cy="90" r="6" fill="#fff"/>
+                                </g>
+                            </svg>
+                            <div class="fg-score-display">
+                                <div class="fg-value" id="fg-score-val">68</div>
+                                <div class="fg-label" id="fg-score-label" style="color: #10b981;">GREED</div>
+                                <div class="fg-caption">Current Bitcoin Fear & Greed Index</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trending / Top Performers -->
+                    <div class="glass-panel">
+                        <div class="card-title-row">
+                            <h3>Trending Dashboard</h3>
+                            <div class="toggle-tabs" id="trending-tab-controls">
+                                <button class="toggle-tab active" data-type="gainers">Gainers</button>
+                                <button class="toggle-tab" data-type="losers">Losers</button>
+                                <button class="toggle-tab" data-type="volume">Volume</button>
+                            </div>
+                        </div>
+                        <div class="trending-list" id="trending-list-container">
+                            <!-- Populated by JavaScript -->
+                            <div class="text-center" style="color:var(--text-muted); font-size:13px; padding:20px 0;">Loading trending tables...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CHARTING & COMPARISON SUITE -->
+        <div id="panel-charting" class="panel-section d-none">
+            <!-- Selectors for Dual-axis Comparison -->
+            <div class="glass-panel mb-4">
+                <div class="chart-header-row" style="margin-bottom:12px;">
+                    <h3>
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm14 10v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/>
+                        </svg>
+                        Multi-Asset Comparison Engine
+                    </h3>
+                    <button class="btn btn-sm btn-primary" id="toggle-comparison-btn">Enable Asset Comparison</button>
+                </div>
+                <div class="comparison-selectors d-none" id="comparison-selector-pane">
+                    <div class="select-wrapper">
+                        <label for="compare-coin-1">Primary Asset</label>
+                        <select id="compare-coin-1" class="select-field">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="comparison-vs-badge">VS</div>
+                    <div class="select-wrapper">
+                        <label for="compare-coin-2">Secondary Asset</label>
+                        <select id="compare-coin-2" class="select-field">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <button class="btn" style="margin-top:18px;" id="execute-comparison-btn">Execute Compare</button>
+                </div>
+            </div>
+
+            <!-- Deep Dive Charts and stats -->
+            <div class="glass-panel">
+                <div class="chart-header-row">
+                    <div class="chart-header-info">
+                        <div class="coin-circle" id="chart-active-logo" style="background:var(--accent-grad); color:#000;">₿</div>
+                        <div>
+                            <h3 id="chart-active-name">Bitcoin (BTC)</h3>
+                            <span class="val-up" id="chart-active-change" style="font-size:14px;">+0.00%</span>
+                        </div>
+                    </div>
+                    <div class="chart-timeframe-group" id="chart-timeframe-controls">
+                        <button class="btn-timeframe" data-interval="m15" data-history="1">1D</button>
+                        <button class="btn-timeframe" data-interval="h1" data-history="7">7D</button>
+                        <button class="btn-timeframe active" data-interval="h1" data-history="30">30D</button>
+                        <button class="btn-timeframe" data-interval="d1" data-history="365">1Y</button>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="main-analytics-chart"></canvas>
+                </div>
+
+                <!-- Horizontal metrics summary -->
+                <div class="stats-grid-horizontal" id="chart-metrics-row">
+                    <div class="stat-box-flat">
+                        <span>Current Price</span>
+                        <span id="metric-price">$0.00</span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span>24h High (VWAP)</span>
+                        <span id="metric-vwap">$0.00</span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span>Market Cap</span>
+                        <span id="metric-mcap">$0.00</span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span>24h Volume</span>
+                        <span id="metric-volume">$0.00</span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span>Circulating Supply</span>
+                        <span id="metric-supply">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side by Side Metrics Compare Matrix (Renders when comparison is active) -->
+            <div class="glass-panel mt-4 d-none" id="compare-matrix-panel">
+                <div class="card-title-row">
+                    <h3>Direct Comparison Matrix</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table class="compare-matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th id="compare-name-1" style="color: var(--accent-1);">Asset 1</th>
+                                <th id="compare-name-2" style="color: #ff007f;">Asset 2</th>
+                                <th>Variance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compare-matrix-body">
+                            <!-- Populated Dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MULTI-CURRENCY CONVERTER FRAME -->
+        <div id="panel-converter" class="panel-section d-none">
+            <div class="converter-grid">
+                <!-- Calculator Panel -->
+                <div class="glass-panel">
+                    <div class="card-title-row">
+                        <h3>
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                <path d="M9 9h6M9 13h6M9 17h6"/>
+                            </svg>
+                            Dynamic Conversion Panel
+                        </h3>
+                    </div>
+                    <div class="converter-form">
+                        <div class="input-group">
+                            <label for="convert-from-amount">You Sell</label>
+                            <div class="input-with-select">
+                                <input type="number" id="convert-from-amount" value="1" step="any">
+                                <select id="convert-from-coin">
+                                    <!-- Populated by dynamic script -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="swap-btn-container">
+                            <button class="btn-swap-round" id="btn-converter-swap" title="Swap currencies">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 4v16M17 4l-4 4M17 20l4-4M7 20V4M7 20l4-4M7 4L3 8"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="convert-to-amount">You Receive</label>
+                            <div class="input-with-select">
+                                <input type="number" id="convert-to-amount" readonly>
+                                <select id="convert-to-coin">
+                                    <option value="usd" selected>US Dollar (USD)</option>
+                                    <option value="eur">Euro (EUR)</option>
+                                    <option value="gbp">British Pound (GBP)</option>
+                                    <option value="jpy">Japanese Yen (JPY)</option>
+                                    <option value="aud">Australian Dollar (AUD)</option>
+                                    <!-- Plus cryptos populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="stat-box-flat mt-4 text-center" style="border-style:dashed;">
+                            <span style="font-size:12px; color:var(--text-muted);">Real-time Exchange Rate Quote</span>
+                            <span id="converter-quote-txt" style="font-size:16px; font-weight:700; color:var(--accent-1); margin-top:4px;">1 BTC = 0.00 USD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Rates List -->
+                <div class="glass-panel">
+                    <div class="card-title-row">
+                        <h3>Fiat Valuation Grid</h3>
+                    </div>
+                    <div class="trending-list" id="converter-rates-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. VIRTUAL PORTFOLIO SIMULATOR -->
+        <div id="panel-portfolio" class="panel-section d-none">
+            <!-- Portfolio Top Strip Dashboard -->
+            <div class="portfolio-header-grid">
+                <div class="portfolio-card-stat">
+                    <p>Total Assets Valuation</p>
+                    <h4 id="portfolio-total-val">$10,000.00</h4>
+                    <span id="portfolio-total-return" class="val-up" style="font-size:13px; font-weight:600;">+0.00% ($0.00 P&L)</span>
+                </div>
+                <div class="portfolio-card-stat">
+                    <p>Virtual Cash Balance</p>
+                    <h4 id="portfolio-cash-bal">$10,000.00</h4>
+                </div>
+                <div class="portfolio-card-stat">
+                    <p>Crypto Asset Value</p>
+                    <h4 id="portfolio-crypto-val">$0.00</h4>
+                </div>
+            </div>
+
+            <!-- Portfolio Core Grid -->
+            <div class="portfolio-layout-grid">
+                <!-- Holdings and Ledgers Panel -->
+                <div class="glass-panel">
+                    <div class="ledger-tab-headers">
+                        <button class="ledger-tab active" data-tab="holdings">Active Holdings</button>
+                        <button class="ledger-tab" data-tab="ledger">Transaction History</button>
+                    </div>
+
+                    <!-- Holdings Content -->
+                    <div id="portfolio-holdings-container">
+                        <div class="table-wrapper">
+                            <table class="crypto-table">
+                                <thead>
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Holdings</th>
+                                        <th>Avg Buy Price</th>
+                                        <th>Current Price</th>
+                                        <th>Total Value</th>
+                                        <th>Net Return</th>
+                                        <th class="action-cell">Trade</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="portfolio-holdings-body">
+                                    <tr>
+                                        <td colspan="7" class="text-center">Your portfolio is currently empty. Buy some crypto using the Trade Center!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Ledger Content -->
+                    <div id="portfolio-ledger-container" class="d-none">
+                        <div class="table-wrapper">
+                            <table class="crypto-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Action</th>
+                                        <th>Asset</th>
+                                        <th>Quantity</th>
+                                        <th>Execution Price</th>
+                                        <th>Total cost (USD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="portfolio-ledger-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center">No trades logged yet. Let's make your first investment!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Panel: Buy/Sell Console + Allocation Chart -->
+                <div style="display:flex; flex-direction:column; gap:30px;">
+                    <!-- Allocation Doughnut -->
+                    <div class="glass-panel">
+                        <div class="card-title-row">
+                            <h3>Asset Allocation</h3>
+                        </div>
+                        <div class="portfolio-chart-panel">
+                            <canvas id="portfolio-allocation-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Buy/Sell Form Console -->
+                    <div class="glass-panel">
+                        <div class="card-title-row">
+                            <h3>Trade Execution Console</h3>
+                        </div>
+                        <div class="converter-form">
+                            <div class="input-group">
+                                <label for="trade-action">Trade Type</label>
+                                <select id="trade-action" class="select-field" style="width:100%;">
+                                    <option value="buy" selected>BUY (Market Order)</option>
+                                    <option value="sell">SELL (Market Order)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="trade-coin">Select Cryptocurrency</label>
+                                <select id="trade-coin" class="select-field" style="width:100%;">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="trade-amount">Order Value (USD)</label>
+                                <div class="input-with-select">
+                                    <input type="number" id="trade-amount" placeholder="Enter amount..." value="1000" min="1" step="any" style="width:100%;">
+                                    <div style="background:var(--bg-secondary); display:flex; align-items:center; padding:0 15px; font-weight:700; border-left:1px solid var(--border-color)">USD</div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width:100%; padding:14px;" id="btn-execute-trade">Execute Transaction</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. SMART PRICE ALERT CENTER -->
+        <div id="panel-alerts" class="panel-section d-none">
+            <div class="converter-grid">
+                <!-- Alert Setter -->
+                <div class="glass-panel">
+                    <div class="card-title-row">
+                        <h3>
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                            </svg>
+                            Create Smart Alert
+                        </h3>
+                    </div>
+                    <div class="converter-form">
+                        <div class="input-group">
+                            <label for="alert-coin">Cryptocurrency</label>
+                            <select id="alert-coin" class="select-field" style="width:100%;">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="alert-condition">Trigger Condition</label>
+                            <select id="alert-condition" class="select-field" style="width:100%;">
+                                <option value="above" selected>Goes Above Price (USD)</option>
+                                <option value="below">Goes Below Price (USD)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="alert-price">Target Price (USD)</label>
+                            <input type="number" id="alert-price" class="select-field" style="width:100%; background:rgba(0,0,0,0.2)" placeholder="e.g. 75000" step="any">
+                        </div>
+
+                        <button class="btn btn-primary" style="width:100%; padding:14px;" id="btn-create-alert">Activate Price Alert</button>
+                    </div>
+                </div>
+
+                <!-- Active Alerts List -->
+                <div class="glass-panel">
+                    <div class="card-title-row">
+                        <h3>Active Alarm Registry</h3>
+                    </div>
+                    <div class="alerts-list" id="active-alerts-list">
+                        <!-- Populated dynamically -->
+                        <div class="text-center" style="color:var(--text-muted); font-size:13px; padding:30px 0;">No active price alarms set. Stay notified by adding an alert!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. INTERACTIVE LEARN & EARN HUB -->
+        <div id="panel-learn" class="panel-section d-none">
+            <div class="converter-grid">
+                <!-- Quiz Portal Panel -->
+                <div class="glass-panel" id="quiz-main-card">
+                    <div class="card-title-row">
+                        <h3>
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:20px; stroke:var(--accent-1); fill:none; stroke-width:2;">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                            Blockchain Learning System
+                        </h3>
+                    </div>
+
+                    <!-- Welcome Screen -->
+                    <div class="quiz-welcome-panel" id="quiz-screen-welcome">
+                        <div class="quiz-welcome-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <h4>Empower Your Web3 Knowledge</h4>
+                        <p style="color:var(--text-secondary); max-width:400px; font-size:14px; line-height:1.6;">
+                            Master the core principles of Blockchain Technology, Proof-of-Work, Smart Contracts, and Cryptography. 
+                            Complete the 5-question test with a perfect score to earn a <strong>+$1,000 USD virtual credit</strong> instantly added to your portfolio!
+                        </p>
+                        <button class="btn btn-primary" id="btn-start-quiz" style="padding:12px 24px; margin-top:10px;">Initialize Academy & Earn</button>
+                    </div>
+
+                    <!-- Question Play Screen -->
+                    <div class="quiz-box d-none" id="quiz-screen-play">
+                        <div class="quiz-q-num" id="quiz-q-number">Question 1 of 5</div>
+                        <div class="quiz-question" id="quiz-q-text">What is a blockchain hash value?</div>
+                        <div class="quiz-options-list" id="quiz-options-container">
+                            <!-- Buttons loaded via JS -->
+                        </div>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Complete Screen -->
+                    <div class="quiz-success-overlay d-none" id="quiz-screen-success">
+                        <div class="quiz-welcome-icon" style="background:rgba(16,185,129,0.1); border-color:#10b981;">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="stroke:#10b981">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                        </div>
+                        <h4>Perfect Score! Certified Web3 Expert!</h4>
+                        <p style="color:var(--text-secondary); font-size:14px; max-width:400px; line-height:1.6;">
+                            Incredible! You answered all questions correctly. You have earned a <strong>+$1,000 USD Virtual Cash</strong> prize, credited directly to your Portfolio Simulator balance.
+                        </p>
+                        <button class="btn btn-primary" id="btn-quiz-collect" style="padding:12px 24px;">Credit My Portfolio</button>
+                    </div>
+                </div>
+
+                <!-- Academic Info Panels -->
+                <div class="glass-panel" style="display:flex; flex-direction:column; gap:16px;">
+                    <div class="card-title-row" style="margin-bottom:4px;">
+                        <h3>Web3 Primer Reference</h3>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span style="color:var(--accent-1); font-weight:700;">1. Blockchain</span>
+                        <span style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-top:4px;">
+                            A decentralized, distributed ledger that securely records transactions across a peer-to-peer network. Once written, data cannot be altered retroactively without network consensus.
+                        </span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span style="color:var(--accent-1); font-weight:700;">2. Smart Contracts</span>
+                        <span style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-top:4px;">
+                            Self-executing agreements with terms written directly into code lines. They run automatically on decentralized platforms like Ethereum once conditions are met, eliminating middle-men.
+                        </span>
+                    </div>
+                    <div class="stat-box-flat">
+                        <span style="color:var(--accent-1); font-weight:700;">3. Mining & Consensus</span>
+                        <span style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin-top:4px;">
+                            The process (like Proof-of-Work or Proof-of-Stake) by which network nodes agree on the validity of transactions, securing the network from double-spend threats.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating Alert Toasts Container -->
+    <div id="toast-container"></div>
+
+    <!-- Asset Growth Graph Detail Modal -->
+    <div id="coin-detail-modal" class="modal-overlay">
+        <div class="modal-box modal-large">
+            <div class="modal-header">
+                <div class="coin-header-left" style="display: flex; align-items: center; gap: 12px;">
+                    <div class="coin-circle" id="modal-coin-logo" style="background:var(--accent-grad); color:#000;">₿</div>
+                    <div>
+                        <h4 id="modal-coin-name" style="margin: 0; font-size: 20px;">Bitcoin (BTC)</h4>
+                        <span id="modal-coin-change" class="val-up" style="font-size: 14px;">+0.00%</span>
+                    </div>
+                </div>
+                <button class="btn-close-modal" id="btn-close-detail-modal" title="Close details">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; fill: none; stroke-width: 2.5; stroke: var(--text-secondary);">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body-content">
+                <div class="modal-chart-controls" style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+                    <div class="chart-timeframe-group" id="modal-chart-timeframe-controls">
+                        <button class="btn-timeframe" data-interval="m15" data-history="1">1D</button>
+                        <button class="btn-timeframe" data-interval="h1" data-history="7">7D</button>
+                        <button class="btn-timeframe active" data-interval="h1" data-history="30">30D</button>
+                        <button class="btn-timeframe" data-interval="d1" data-history="365">1Y</button>
+                    </div>
+                </div>
+
+                <div class="modal-chart-container" style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="modal-growth-chart"></canvas>
+                </div>
+
+                <div class="stats-grid-horizontal compact mt-4" id="modal-metrics-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 24px;">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="modal-footer-actions mt-4" style="margin-top: 24px;">
+                    <button class="btn btn-primary" id="modal-trade-shortcut-btn" style="width: 100%; padding: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px; height:16px; stroke: #000; fill: none; stroke-width: 2.5;">
+                            <path d="M16 3h5v5M8 21H3v-5M21 3L13 11M3 21l8-8"/>
+                        </svg>
+                        Open in Portfolio Trade Simulator
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Library via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Application Script Module -->
+    <script src="app.js"></script>
+</body>
+</html>
